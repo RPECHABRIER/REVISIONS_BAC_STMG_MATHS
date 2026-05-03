@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MathSTMG – Révisions Bac</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --card: #1a1a2e;
+    --card2: #16213e;
+    --accent1: #e94560;
+    --accent2: #0f3460;
+    --accent3: #533483;
+    --gold: #f5a623;
+    --green: #27ae60;
+    --blue: #3498db;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --radius: 18px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ——— SCREENS ——— */
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ——— HOME ——— */
+  #home {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a0533 50%, #0f0f1a 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+  #home::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(83,52,131,0.2) 0%, transparent 70%);
+    bottom: 50px; left: -50px;
+    border-radius: 50%;
+  }
+  .home-logo {
+    font-size: 64px;
+    margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .home-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #e94560, #f5a623);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .home-sub {
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 36px;
+  }
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    z-index: 1;
+  }
+  .stat-box {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    flex: 1;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--accent1); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 440px;
+    z-index: 1;
+  }
+  .chapter-btn {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 18px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+  .chapter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--color);
+    border-radius: 0 0 4px 4px;
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+    transition: transform 0.4s;
+  }
+  .chapter-btn:active { transform: scale(0.96); }
+  .chapter-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+  .chapter-name { font-size: 0.85rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .chapter-count { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+  .chapter-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--color);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent1), var(--accent3));
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    max-width: 440px;
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(233,69,96,0.35);
+    transition: all 0.2s;
+    z-index: 1;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  /* ——— QUIZ SCREEN ——— */
+  #quiz {
+    background: var(--bg);
+    padding: 0;
+  }
+  .quiz-header {
+    padding: 20px 20px 12px;
+    background: var(--card2);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .quiz-chapter { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .quiz-score { font-size: 0.9rem; font-weight: 800; color: var(--gold); }
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--gold));
+    border-radius: 3px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+  }
+  .quiz-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .question-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 8px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    border-left: 4px solid var(--accent1);
+  }
+  .question-context {
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.5;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .choice-btn {
+    background: var(--card);
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .choice-btn:active:not(:disabled) { transform: scale(0.98); }
+  .choice-letter {
+    width: 30px; height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 900;
+    font-family: 'Space Mono', monospace;
+  }
+  .choice-btn.correct { background: rgba(39,174,96,0.15); border-color: var(--green); }
+  .choice-btn.correct .choice-letter { background: var(--green); color: white; }
+  .choice-btn.wrong { background: rgba(233,69,96,0.12); border-color: var(--accent1); }
+  .choice-btn.wrong .choice-letter { background: var(--accent1); color: white; }
+  .choice-btn.reveal-correct { border-color: var(--green); opacity: 0.7; }
+  .choice-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    display: none;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct { background: rgba(39,174,96,0.12); border: 1px solid rgba(39,174,96,0.3); }
+  .feedback-box.wrong { background: rgba(233,69,96,0.1); border: 1px solid rgba(233,69,96,0.25); }
+  .feedback-header { font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-box.correct .feedback-header { color: #27ae60; }
+  .feedback-box.wrong .feedback-header { color: var(--accent1); }
+  .feedback-text { font-size: 0.85rem; line-height: 1.55; color: var(--text); }
+  .tip-box {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: none;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #f5c842;
+  }
+  .tip-label { font-weight: 800; margin-bottom: 4px; }
+  .next-btn {
+    background: linear-gradient(135deg, var(--accent1), #c0392b);
+    color: white;
+    border: none;
+    padding: 15px 24px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    display: none;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.3);
+    transition: all 0.2s;
+    margin-bottom: 8px;
+  }
+  .next-btn:active { transform: scale(0.97); }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    padding: 12px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+  }
+  .btn-secondary:active { background: rgba(255,255,255,0.05); }
+
+  /* ——— RESULTS ——— */
+  #results {
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    background: linear-gradient(135deg, #0f0f1a, #1a0533);
+    text-align: center;
+  }
+  .result-emoji { font-size: 72px; margin-bottom: 12px; animation: pop 0.4s cubic-bezier(.4,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .result-title { font-size: 2rem; font-weight: 900; margin-bottom: 6px; }
+  .result-score-big {
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--accent1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 12px 0;
+  }
+  .result-message { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
+  .result-breakdown {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+  }
+  .breakdown-row:last-child { border: none; }
+  .breakdown-label { color: var(--muted); }
+  .breakdown-val { font-weight: 800; }
+  .breakdown-val.good { color: var(--green); }
+  .breakdown-val.bad { color: var(--accent1); }
+  .result-tip-box {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 14px;
+    padding: 16px;
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .result-tip-title { font-weight: 800; color: var(--gold); font-size: 0.9rem; margin-bottom: 6px; }
+  .result-tip-text { font-size: 0.85rem; line-height: 1.55; color: var(--text); }
+
+  /* ——— SCROLLBAR ——— */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  /* ——— BACK BTN ——— */
+  .back-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+  }
+  .back-btn:active { background: rgba(255,255,255,0.1); }
+
+  /* ——— SHAKE ——— */
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}
+  }
+  .shake { animation: shake 0.3s ease; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HOME SCREEN ═══ -->
+<div id="home" class="screen active">
+  <div class="home-logo">📐</div>
+  <div class="home-title">MathSTMG</div>
+  <div class="home-sub">Révisions Bac • 1ère STMG</div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" id="totalQDone">0</div>
+      <div class="stat-label">Questions<br>répondues</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="globalPct">—</div>
+      <div class="stat-label">Taux de<br>réussite</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="streakCount">0🔥</div>
+      <div class="stat-label">Série en<br>cours</div>
+    </div>
+  </div>
+
+  <div class="chapter-grid" id="chapterGrid"></div>
+
+  <button class="btn-primary" onclick="startAll()">🎲 Révision Aléatoire</button>
+</div>
+
+<!-- ═══ QUIZ SCREEN ═══ -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-meta">
+      <div class="quiz-chapter" id="quizChapterLabel">—</div>
+      <div class="quiz-score" id="quizScoreLabel">0 / 0</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <div class="quiz-body">
+    <button class="back-btn" onclick="goHome()">← Retour</button>
+    <div class="question-num" id="questionNum">Question 1 / 10</div>
+    <div class="question-text" id="questionText"></div>
+    <div class="question-context" id="questionContext" style="display:none"></div>
+    <div class="choices" id="choicesContainer"></div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-header" id="feedbackHeader"></div>
+      <div class="feedback-text" id="feedbackText"></div>
+    </div>
+    <div class="tip-box" id="tipBox">
+      <div class="tip-label">💡 Conseil</div>
+      <div id="tipText"></div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Question suivante →</button>
+    <button class="btn-secondary" onclick="goHome()">Quitter le quiz</button>
+  </div>
+</div>
+
+<!-- ═══ RESULTS SCREEN ═══ -->
+<div id="results" class="screen">
+  <div class="result-emoji" id="resultEmoji">🎉</div>
+  <div class="result-title" id="resultTitle">Résultats</div>
+  <div class="result-score-big" id="resultScoreBig">0%</div>
+  <div class="result-message" id="resultMessage"></div>
+  <div class="result-breakdown">
+    <div class="breakdown-row"><span class="breakdown-label">Bonnes réponses</span><span class="breakdown-val good" id="bdCorrect">0</span></div>
+    <div class="breakdown-row"><span class="breakdown-label">Mauvaises réponses</span><span class="breakdown-val bad" id="bdWrong">0</span></div>
+    <div class="breakdown-row"><span class="breakdown-label">Questions posées</span><span class="breakdown-val" id="bdTotal">0</span></div>
+    <div class="breakdown-row"><span class="breakdown-label">Chapitre</span><span class="breakdown-val" id="bdChapter">—</span></div>
+  </div>
+  <div class="result-tip-box">
+    <div class="result-tip-title">📚 Conseil pour progresser</div>
+    <div class="result-tip-text" id="resultTipText"></div>
+  </div>
+  <button class="btn-primary" id="retryBtn" onclick="retryChapter()">🔄 Réessayer</button>
+  <button class="btn-secondary" onclick="goHome()" style="margin-top:10px;max-width:380px">← Retour au menu</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  BANQUE DE QUESTIONS — extraites des exercices du prof
+// ══════════════════════════════════════════════════════════
+const CHAPTERS = [
+  {
+    id: 'pourcentages', name: 'Pourcentages', icon: '📊', color: '#e94560',
+    tip: 'Maîtrisez les coefficients multiplicateurs : +p% → ×(1+p/100), −p% → ×(1−p/100). Pour retrouver le taux à partir de deux valeurs : taux = (Vf − Vi)/Vi.',
+    questions: [
+      {
+        q: 'Un article coûte 400 €. Le prix augmente de 20 %. Quel est le nouveau prix ?',
+        choices: ['420 €','480 €','500 €','320 €'],
+        correct: 1,
+        explanation: 'Augmenter de 20% = multiplier par 1 + 20/100 = 1,2. Donc 400 × 1,2 = 480 €.',
+        tip: 'Coefficient multiplicateur d\'une hausse de p% : 1 + p/100.'
+      },
+      {
+        q: 'Un sac coûte 130 €. Le prix baisse de 10 %. Quel est le nouveau prix ?',
+        choices: ['130 × 0,1','130 × (−10/100)','130 × (1 + 10/100)','130 × 0,9'],
+        correct: 3,
+        explanation: 'Baisser de 10% revient à multiplier par 1 − 10/100 = 0,9. Le nouveau prix est 130 × 0,9 = 117 €.',
+        tip: 'Coefficient multiplicateur d\'une baisse de p% : 1 − p/100.'
+      },
+      {
+        q: 'Le prix P d\'un article connaît deux augmentations successives de 20 %. Quel est le prix final ?',
+        choices: ['P × (1 + 20/100)²','P × 1,40','P ÷ 1,44','P × 1,2'],
+        correct: 0,
+        explanation: 'Deux hausses de 20% successives : on multiplie deux fois par 1,2, soit P × 1,2² = P × 1,44.',
+        tip: 'n hausses successives de p% → multiplier par (1 + p/100)ⁿ.'
+      },
+      {
+        q: 'Un prix diminue de 50 %. Pour retrouver le prix initial, de combien faut-il l\'augmenter ?',
+        choices: ['50 %','100 %','150 %','200 %'],
+        correct: 1,
+        explanation: 'Diminuer de 50% → ×0,5. Pour revenir au prix initial : ×2, soit une augmentation de 100%.',
+        tip: 'Pour inverser une baisse de p%, le taux de hausse est p/(100−p) × 100.'
+      },
+      {
+        q: 'Le prix d\'une tablette est passé de 250 € à 200 €. Par quel nombre a-t-il été multiplié ?',
+        choices: ['1,25','0,75','0,8','−0,8'],
+        correct: 2,
+        explanation: '200 ÷ 250 = 0,8. Le coefficient multiplicateur est 0,8 (baisse de 20%).',
+        tip: 'CM = Valeur finale ÷ Valeur initiale. Taux = CM − 1.'
+      },
+      {
+        q: 'En 2018, 38,56 % des immatriculations sont des voitures Diesel. Sur 21 384 centaines de voitures, combien sont Diesel ?',
+        choices: ['environ 6 658','environ 8 246','environ 9 911','environ 11 766'],
+        correct: 1,
+        explanation: '0,3856 × 21 384 ≈ 8 246 centaines de voitures Diesel.',
+        tip: 'p% de N = (p/100) × N.'
+      },
+      {
+        q: 'En 2018, 335 centaines de voitures hybrides/électriques ont été immatriculées en Île-de-France sur 1 372 au total. Quelle proportion représentent-elles ?',
+        choices: ['environ 20 %','environ 24 %','environ 30 %','environ 33 %'],
+        correct: 1,
+        explanation: '335 ÷ 1372 ≈ 0,244 soit environ 24 %, c\'est-à-dire un peu moins d\'un quart.',
+        tip: 'Proportion = (effectif partiel) ÷ (effectif total).'
+      },
+      {
+        q: 'Le nombre d\'immatriculations de voitures neuves en 2018 a augmenté de 2,83 % par rapport à 2017. En 2018, il y avait 21 384 centaines de voitures. Combien en 2017 ?',
+        choices: ['environ 20 795','environ 22 000','environ 19 800','environ 21 000'],
+        correct: 0,
+        explanation: 'n × 1,0283 = 21384, donc n ≈ 20 795 centaines de voitures.',
+        tip: 'Valeur initiale = Valeur finale ÷ CM = Valeur finale ÷ (1 + p/100).'
+      },
+      {
+        q: 'En mars 2019 : 6,5 % des immatriculations sont hybrides/électriques, dont 34 % purement électriques. Quel % représentent les électriques pur sur le total ?',
+        choices: ['6,5 %','2,21 %','34 %','40,5 %'],
+        correct: 1,
+        explanation: '0,065 × 0,34 = 0,0221 soit 2,21 % des immatriculations totales.',
+        tip: 'Pourcentage de pourcentage : p% de q% = (p × q) / 100 %.'
+      },
+      {
+        q: 'Dans un diagramme circulaire, les voitures électriques représentent 22,52 % du total. Quel est l\'angle correspondant (au degré près) ?',
+        choices: ['22°','81°','45°','112°'],
+        correct: 1,
+        explanation: '0,2252 × 360 ≈ 81°. L\'angle est proportionnel à la fréquence.',
+        tip: 'Angle = fréquence × 360° (ou effectif/total × 360°).'
+      }
+    ]
+  },
+  {
+    id: 'second_degre', name: 'Second Degré', icon: '📈', color: '#3498db',
+    tip: 'Pour une parabole ax² + bx + c : les racines x₁, x₂ donnent la forme factorisée a(x−x₁)(x−x₂). L\'axe de symétrie est en x = (x₁+x₂)/2. Si a > 0, la parabole est tournée vers le haut (minimum).',
+    questions: [
+      {
+        q: 'Un skateur part d\'une hauteur h(x) = 0,5x² − 4,5x + 7 (en mètres). À quelle hauteur se lance-t-il (x=0) ?',
+        choices: ['4 m','5 m','7 m','3,125 m'],
+        correct: 2,
+        explanation: 'h(0) = 0,5×0 − 4,5×0 + 7 = 7 m.',
+        tip: 'L\'image de 0 par h donne l\'ordonnée à l\'origine : h(0) = c.'
+      },
+      {
+        q: 'Pour h(x) = 0,5x² − 4,5x + 7, sachant que h(2) = 0 et h(7) = 0, quelle est la forme factorisée ?',
+        choices: ['0,5(x−2)(x−7)','0,5(x+2)(x+7)','(x−2)(x−7)','0,5(x−4,5)(x+7)'],
+        correct: 0,
+        explanation: 'Les racines sont 2 et 7, et a = 0,5. Forme factorisée : 0,5(x−2)(x−7).',
+        tip: 'Si x₁ et x₂ sont racines d\'un polynôme ax²+bx+c, forme factorisée = a(x−x₁)(x−x₂).'
+      },
+      {
+        q: 'Pour f(x) = x² + 2x − 3, lesquels parmi a=1, b=2, c=−3 sont des racines ?',
+        choices: ['1 et 2','2 et −3','1 et −3','Aucun'],
+        correct: 2,
+        explanation: 'f(1)=1+2−3=0 ✓  f(2)=4+4−3=5 ✗  f(−3)=9−6−3=0 ✓. Racines : 1 et −3.',
+        tip: 'x₀ est racine si f(x₀) = 0. On vérifie en substituant.'
+      },
+      {
+        q: 'f(x) = x² + 2x − 3 = (x−1)(x+3). Quel est le signe de f(x) pour x ∈ ]−3 ; 1[ ?',
+        choices: ['Positif','Négatif','Nul','On ne peut pas savoir'],
+        correct: 1,
+        explanation: 'Sur ]−3 ; 1[ : (x−1) < 0 et (x+3) > 0, donc f(x) < 0.',
+        tip: 'Signe d\'un produit : entre les racines, le signe est opposé au signe de a.'
+      },
+      {
+        q: 'Où se trouve le minimum de f(x) = x² + 2x − 3 avec racines 1 et −3 ?',
+        choices: ['x = −1, f = −4','x = 0, f = −3','x = 2, f = 5','x = −2, f = −3'],
+        correct: 0,
+        explanation: 'Abscisse du sommet = (−3+1)/2 = −1. Valeur : f(−1) = 1−2−3 = −4.',
+        tip: 'Abscisse du sommet = (x₁+x₂)/2. C\'est aussi −b/(2a).'
+      },
+      {
+        q: 'B(x) = −2x² + 68x − 240 = (−2x+8)(x−30). Entre quels x l\'entreprise est-elle bénéficiaire (B > 0) ?',
+        choices: ['x ∈ ]0 ; 4[','x ∈ ]4 ; 30[','x ∈ ]30 ; 34[','x ∈ ]0 ; 34['],
+        correct: 1,
+        explanation: 'B(x) > 0 entre les racines x=4 et x=30, où le produit est positif (a < 0).',
+        tip: 'a < 0 : la parabole est en cloche. B > 0 ENTRE les racines.'
+      },
+      {
+        q: 'r(x) = −0,5x² + 55x. Quelles sont ses racines ?',
+        choices: ['x = 0 et x = 55','x = 0 et x = 110','x = 55 et x = 110','x = −110 et x = 0'],
+        correct: 1,
+        explanation: 'r(0)=0 ✓. −0,5x+55=0 → x=110 ✓. Racines : 0 et 110.',
+        tip: 'Factoriser : r(x) = x(−0,5x+55) = 0 → x=0 ou −0,5x+55=0.'
+      },
+      {
+        q: 'Pour r(x) = −0,5x(x−110), quelles sont les coordonnées du sommet de la parabole ?',
+        choices: ['(55 ; 1512,5)','(55 ; 1500)','(50 ; 1500)','(60 ; 1450)'],
+        correct: 0,
+        explanation: 'xS = (0+110)/2 = 55. yS = r(55) = −0,5×55×(55−110) = −0,5×55×(−55) = 1512,5.',
+        tip: 'xS = (x₁+x₂)/2, puis yS = r(xS).'
+      },
+      {
+        q: 'f(x) = −x² + 6x − 5. On peut écrire f(x) = 4 − (x−3)². La valeur maximale de f est :',
+        choices: ['6','5','3','4'],
+        correct: 3,
+        explanation: '(x−3)² ≥ 0 donc −(x−3)² ≤ 0, d\'où f(x) = 4 − (x−3)² ≤ 4. Max = 4 atteint en x=3.',
+        tip: 'Forme canonique f(x) = a(x−h)² + k : maximum (si a<0) ou minimum (si a>0) est k, atteint en x=h.'
+      },
+      {
+        q: 'C(x) = 2x² + 12x + 240 est le coût (en centaines €). R(x) = 80x la recette. Pour x=6, l\'entreprise fait-elle un profit ?',
+        choices: ['Non, perte de 9 600 €','Oui, profit de 9 600 €','Non, bénéfice nul','Oui, profit de 4 800 €'],
+        correct: 1,
+        explanation: 'C(6)=2×36+72+240=384 (38 400 €). R(6)=480 (48 000 €). Profit = 48 000 − 38 400 = 9 600 €.',
+        tip: 'Bénéfice = Recette − Coût de production. Profit si B > 0.'
+      }
+    ]
+  },
+  {
+    id: 'suites', name: 'Suites', icon: '🔢', color: '#9b59b6',
+    tip: 'Suite arithmétique : uₙ₊₁ = uₙ + r (raison r). uₙ = u₀ + n×r. Suite géométrique : uₙ₊₁ = q×uₙ (raison q). uₙ = u₀ × qⁿ. Points alignés → arithmétique. Pente constante → géométrique si on divise toujours par la même valeur.',
+    questions: [
+      {
+        q: 'Une ruche passe de 50 000 abeilles en 2019 à 46 000 en 2020 (−8 %). Quelle formule permet de calculer les valeurs suivantes dans une feuille de calcul (cellule C2 étant 2020) ?',
+        choices: ['=B2−8000','=B2*0,92','=B2*0,08','=B2+0,92'],
+        correct: 1,
+        explanation: 'Diminuer de 8 % = multiplier par 0,92. La formule est =B2*0,92.',
+        tip: 'Taux de variation −8% → coefficient multiplicateur = 1 − 0,08 = 0,92.'
+      },
+      {
+        q: 'La suite abeilles (uₙ) avec u₀=50 000 et uₙ₊₁=0,92uₙ est de quelle nature ?',
+        choices: ['Arithmétique de raison −0,08','Géométrique de raison 0,92','Arithmétique de raison 0,92','Ni arithmétique ni géométrique'],
+        correct: 1,
+        explanation: 'On multiplie toujours par 0,92 pour passer d\'un terme au suivant : suite géométrique de raison 0,92.',
+        tip: 'Si uₙ₊₁ = q × uₙ avec q constant → suite géométrique de raison q.'
+      },
+      {
+        q: 'Suite arithmétique (uₙ) avec u₀=260 et r=15. Quel est le loyer en 2023 (rang n=3) ?',
+        choices: ['290 €','295 €','305 €','320 €'],
+        correct: 2,
+        explanation: 'u₁=275, u₂=290, u₃=305. Le loyer en 2023 (rang 3) est 305 €, supérieur à 300 €.',
+        tip: 'Suite arithmétique : uₙ = u₀ + n×r. Ici u₃ = 260 + 3×15 = 305.'
+      },
+      {
+        q: 'Suite géométrique (vₙ) avec v₀=920 et q=1,01. De quel pourcentage augmente-t-elle chaque année ?',
+        choices: ['10 %','1 %','0,1 %','101 %'],
+        correct: 1,
+        explanation: 'q = 1,01 = 1 + 1/100. Taux d\'augmentation = 1%.',
+        tip: 'CM = 1 + taux. Taux = CM − 1 = 1,01 − 1 = 0,01 = 1%.'
+      },
+      {
+        q: 'v₅ = 920 × 1,01⁵. Quelle est la valeur approchée à l\'euro près ?',
+        choices: ['967 €','965 €','925 €','920 €'],
+        correct: 0,
+        explanation: '920 × 1,01⁵ ≈ 920 × 1,0510 ≈ 967 €.',
+        tip: 'Calculatrice : 920 × 1,01^5. Attention à l\'exposant !'
+      },
+      {
+        q: 'Un étang perd 5% de son volume et reçoit 76 m³ chaque année. Avec u₀=3000, quelle est la relation de récurrence ?',
+        choices: ['uₙ₊₁ = 0,95uₙ','uₙ₊₁ = 0,95uₙ + 76','uₙ₊₁ = uₙ − 150 + 76','uₙ₊₁ = 1,05uₙ + 76'],
+        correct: 1,
+        explanation: '−5% → ×0,95, puis +76 m³. Donc uₙ₊₁ = 0,95uₙ + 76.',
+        tip: 'Suite récurrente : traduire chaque opération. Perte p% puis gain c → uₙ₊₁ = (1−p/100)uₙ + c.'
+      },
+      {
+        q: 'Suite arithmétique TV : u₀=111 (2010), u₄=95 (2014). Quelle est la raison ?',
+        choices: ['r = −4','r = 4','r = −16','r = 16'],
+        correct: 0,
+        explanation: 'r = (u₄ − u₀)/4 = (95 − 111)/4 = −16/4 = −4.',
+        tip: 'Raison d\'une suite arithmétique : r = (uₙ − u₀)/n.'
+      },
+      {
+        q: 'Internet augmente de 14 %/an depuis v₀=38 min. Comment s\'écrit vₙ₊₁ ?',
+        choices: ['vₙ₊₁ = vₙ + 14','vₙ₊₁ = 1,14 × vₙ','vₙ₊₁ = 0,14 × vₙ','vₙ₊₁ = vₙ + 14%'],
+        correct: 1,
+        explanation: '+14% → ×1,14. Donc vₙ₊₁ = 1,14 × vₙ.',
+        tip: 'Augmentation de p% = multiplication par (1 + p/100).'
+      },
+      {
+        q: 'Suite arithmétique vₙ abeilles : v₀=7100, v₄=8500. Quelle est la raison ?',
+        choices: ['r = 300','r = 350','r = 400','r = 175'],
+        correct: 1,
+        explanation: 'r = (v₄ − v₀)/4 = (8500−7100)/4 = 1400/4 = 350.',
+        tip: 'Pour passer de v₀ à v₄, on ajoute 4 fois la raison r.'
+      },
+      {
+        q: 'Suite arithmétique (uₙ) avec u₅₀=1000 et r=1/2. Quelle est la valeur de u₆₀ ?',
+        choices: ['1005','1010','1050','1020'],
+        correct: 0,
+        explanation: 'De u₅₀ à u₆₀ : 10 pas. u₆₀ = 1000 + 10 × (1/2) = 1005.',
+        tip: 'uₙ₊ₖ = uₙ + k×r pour une suite arithmétique.'
+      }
+    ]
+  },
+  {
+    id: 'derivation', name: 'Dérivation', icon: '∂', color: '#1abc9c',
+    tip: 'Dérivées usuelles : (axⁿ)\' = n×axⁿ⁻¹. Tangente en x=a : y = f\'(a)(x−a) + f(a). Tableau de variations : f\'(x) > 0 → f croissante ; f\'(x) < 0 → f décroissante.',
+    questions: [
+      {
+        q: 'f(x) = −x² + 4x. Quelle est la dérivée f\'(x) ?',
+        choices: ['f\'(x) = 2x + 4','f\'(x) = −2x + 4','f\'(x) = −x + 4','f\'(x) = −2x'],
+        correct: 1,
+        explanation: 'Dérivée de −x² est −2x, dérivée de 4x est 4. Donc f\'(x) = −2x + 4.',
+        tip: 'Règle : dérivée de axⁿ = n×axⁿ⁻¹. Dérivée d\'une constante = 0.'
+      },
+      {
+        q: 'f\'(x) = −2x + 4. Pour quelle valeur de x f est-elle maximale ?',
+        choices: ['x = −4','x = 2','x = 4','x = 0'],
+        correct: 1,
+        explanation: 'f\'(x) = 0 ⟹ −2x+4 = 0 ⟹ x = 2. Comme f\'(x) change de + à −, c\'est un maximum.',
+        tip: 'Maximum en x₀ si f\'(x₀)=0 et f\' change de + à −.'
+      },
+      {
+        q: 'f(x) = 0,5x³ − 3x² + 8. Quelle est la dérivée f\'(x) ?',
+        choices: ['1,5x² − 6x','0,5x² − 6x','1,5x³ − 6x²','3x² − 6x'],
+        correct: 0,
+        explanation: 'f\'(x) = 3×0,5x² − 2×3x = 1,5x² − 6x.',
+        tip: '(axⁿ)\' = n×axⁿ⁻¹. Pour 0,5x³ : 3×0,5x² = 1,5x².'
+      },
+      {
+        q: 'La tangente à la courbe de f au point d\'abscisse 2 passe par (0;12) et (2;0). Quelle est la valeur de f\'(2) ?',
+        choices: ['−6','6','−3','12'],
+        correct: 0,
+        explanation: 'Coefficient directeur = (0−12)/(2−0) = −12/2 = −6. f\'(2) = −6.',
+        tip: 'f\'(a) = coefficient directeur de la tangente au point d\'abscisse a.'
+      },
+      {
+        q: 'f(t) = 45t² − t³. Quelle est la dérivée f\'(t) ?',
+        choices: ['90t − 3t²','45t − 3t²','90t − t²','45 − 3t'],
+        correct: 0,
+        explanation: 'f\'(t) = 2×45t − 3t² = 90t − 3t².',
+        tip: 'Dériver terme à terme : (45t²)\' = 90t et (−t³)\' = −3t².'
+      },
+      {
+        q: 'f\'(t) = 3t(30−t). Pour quelles valeurs de t sur [0;45] f est-elle croissante ?',
+        choices: ['t ∈ [30 ; 45]','t ∈ [0 ; 30]','t ∈ [0 ; 45]','Jamais'],
+        correct: 1,
+        explanation: '3t(30−t) > 0 ⟺ t > 0 et 30−t > 0 ⟺ t ∈ ]0;30[. f est croissante sur [0;30].',
+        tip: 'f croissante ⟺ f\'(x) > 0. Étudier le signe du produit via tableau de signes.'
+      },
+      {
+        q: 'B\'(x) = 3(4−x)(x−16). Le bénéfice B est maximum pour quelle quantité ?',
+        choices: ['x = 4','x = 16','x = 10','x = 12'],
+        correct: 1,
+        explanation: 'B\'(x) change de + à − en x=16 (f\'(4)=0 mini, f\'(16)=0 maxi). Maximum en x=16.',
+        tip: 'Le maximum est là où la dérivée s\'annule en changeant de signe + → −.'
+      },
+      {
+        q: 'L\'équation de la tangente au point d\'abscisse a est y = f\'(a)(x−a)+f(a). Pour a=3, f(3)=3, f\'(3)=−2, quelle est l\'équation ?',
+        choices: ['y = −2x + 3','y = −2x + 9','y = 2x + 3','y = 3x − 2'],
+        correct: 1,
+        explanation: 'y = −2(x−3)+3 = −2x+6+3 = −2x+9.',
+        tip: 'Toujours développer l\'équation de tangente : y = f\'(a)x − a×f\'(a) + f(a).'
+      },
+      {
+        q: 'f\'(x) = 1,5x(x−4). Sur quel intervalle f est-elle décroissante ?',
+        choices: ['[−∞ ; 0]','[0 ; 4]','[4 ; +∞]','[0 ; +∞]'],
+        correct: 1,
+        explanation: 'Sur ]0;4[ : 1,5x>0 et x−4<0, donc f\'(x)<0. f est décroissante sur [0;4].',
+        tip: 'Dresser le tableau de signes du produit pour déterminer les intervalles de décroissance.'
+      },
+      {
+        q: 'Le nombre de malades est f(t) = 45t² − t³. Combien y a-t-il de malades après 20 jours ?',
+        choices: ['8 000','10 000','18 000','12 000'],
+        correct: 1,
+        explanation: 'f(20) = 45×400 − 8000 = 18000 − 8000 = 10 000 personnes.',
+        tip: 'Pour évaluer f en un point, substituer la valeur et calculer.'
+      }
+    ]
+  },
+  {
+    id: 'probabilites', name: 'Probabilités', icon: '🎲', color: '#f39c12',
+    tip: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Probabilité conditionnelle : P_B(A) = P(A ∩ B) / P(B). Lire le tableau croisé avec méthode.',
+    questions: [
+      {
+        q: 'Dans un établissement de 1550 élèves, il y a 750 filles. Quelle est la probabilité P(F) de choisir une fille ?',
+        choices: ['750/1000','15/31','750/155','7/15'],
+        correct: 1,
+        explanation: 'P(F) = 750/1550 = 15/31.',
+        tip: 'Probabilité = nombre de cas favorables / nombre de cas possibles.'
+      },
+      {
+        q: 'Il y a 47 garçons et 21 filles de groupe B (total 68). On choisit un élève de groupe B. Probabilité que ce soit un garçon ?',
+        choices: ['47/1550','0,44','47/68 ≈ 0,7','21/68'],
+        correct: 2,
+        explanation: 'P(garçon | groupe B) = 47/68 ≈ 0,7.',
+        tip: 'Probabilité conditionnelle : on se restreint à la population concernée (groupe B ici).'
+      },
+      {
+        q: '750 filles et 47 garçons de groupe B (sur 1550 élèves). Quelle est P(F ∪ M) où M = "groupe B" ?',
+        choices: ['750/1550','(750+47)/1550','(750+68)/1550','797/1550'],
+        correct: 3,
+        explanation: 'P(F ∪ M) = (filles + garçons groupe B) / 1550 = 797/1550 ≈ 0,514.',
+        tip: 'P(F ∪ M) = P(F) + P(M) − P(F ∩ M). Les filles de groupe B ne comptent qu\'une fois.'
+      },
+      {
+        q: 'Un test de dopage sur 200 coureurs donne 20 positifs dont 15 non-dopés. Parmi les positifs, quelle est la probabilité d\'un non-dopé ?',
+        choices: ['15/200','5/20','15/20 = 75 %','193/200'],
+        correct: 2,
+        explanation: 'Parmi les 20 positifs, 15 sont non-dopés. P = 15/20 = 75%.',
+        tip: 'Probabilité conditionnelle = on se restreint aux positifs (20 personnes).'
+      },
+      {
+        q: 'Une joueuse réussit un service avec p=0,9. Elle fait 2 services indépendants. Probabilité de réussir les 2 ?',
+        choices: ['0,9','0,81','0,09','1,8'],
+        correct: 1,
+        explanation: '0,9 × 0,9 = 0,81.',
+        tip: 'Événements indépendants : P(A et B) = P(A) × P(B).'
+      },
+      {
+        q: 'Probabilité de rater EXACTEMENT un service sur deux (p=0,9 par service) ?',
+        choices: ['0,09','0,18','0,82','0,01'],
+        correct: 1,
+        explanation: '1 − P(2 réussis) − P(2 ratés) = 1 − 0,81 − 0,01 = 0,18.',
+        tip: 'P(exactement 1) = 1 − P(0) − P(2) = 2 × P(réussi) × P(raté) = 2 × 0,9 × 0,1.'
+      },
+      {
+        q: 'Sur 1200 étudiants STMG : 60% sont des filles, 55% en BTS, 264 à l\'université. Combien de garçons ?',
+        choices: ['720','480','660','264'],
+        correct: 1,
+        explanation: '60% de filles → 40% de garçons. 0,4 × 1200 = 480.',
+        tip: 'Nombre total × proportion = effectif.'
+      },
+      {
+        q: 'Sur 480 garçons, 132 sont à l\'université. P_G(N) = ?',
+        choices: ['132/1200','264/1200','132/480 = 0,275','480/264'],
+        correct: 2,
+        explanation: 'P_G(N) = P(N ∩ G)/P(G) = 132/480 ≈ 0,275.',
+        tip: 'P_B(A) = (effectif de A dans B) / (effectif de B).'
+      },
+      {
+        q: 'On lance 2 pièces équilibrées. Probabilité de gagner (2 faces identiques) ?',
+        choices: ['1/4','1/2','3/4','2/3'],
+        correct: 1,
+        explanation: 'P(PP) + P(FF) = 1/4 + 1/4 = 1/2.',
+        tip: 'Arbre : 4 issues équiprobables. Gagnantes : PP et FF → 2/4 = 1/2.'
+      },
+      {
+        q: 'Dans un tableau croisé, 45 adhérents sont venus lundi ET jeudi, 75 au total le lundi. Combien sont venus lundi mais PAS jeudi ?',
+        choices: ['20','30','45','35'],
+        correct: 1,
+        explanation: '75 − 45 = 30 adhérents sont venus lundi mais pas jeudi.',
+        tip: 'Total ligne − valeur connue = valeur manquante.'
+      }
+    ]
+  },
+  {
+    id: 'fonctions', name: 'Fonctions', icon: '📉', color: '#e67e22',
+    tip: 'Lecture graphique : image de a = ordonnée du point de Cf d\'abscisse a. Antécédents de b = abscisses des points d\'ordonnée b. Tableau de signes : chercher les zéros puis tester un point.',
+    questions: [
+      {
+        q: 'f(x) = 0,01(x² − 2x). Si l\'employé réalise un CA de 20 000 € (x=20), quelle est sa prime/pénalité ?',
+        choices: ['Pénalité de 360 €','Prime de 3 600 €','Pénalité de 3 600 €','Prime de 360 €'],
+        correct: 1,
+        explanation: 'f(20) = 0,01(400−40) = 0,01×360 = 3,6 milliers €, soit une prime de 3 600 €.',
+        tip: 'Calculer f(x) pour x donné en remplaçant et en simplifiant.'
+      },
+      {
+        q: 'f(x) = 0,01x(x−2). Pour quelles valeurs de x f(x) = 0 ?',
+        choices: ['x = 0 seulement','x = 2 seulement','x = 0 et x = 2','x = −2 et x = 0'],
+        correct: 2,
+        explanation: 'Équation produit nul : 0,01x = 0 ou x−2 = 0 → x=0 ou x=2.',
+        tip: 'f(x) = 0 ⟺ l\'un des facteurs est nul (produit nul).'
+      },
+      {
+        q: 'B(x) = (3−x)(x−12) est la fonction bénéfice. Entre quelles valeurs x l\'entreprise est-elle bénéficiaire ?',
+        choices: ['x ∈ [0 ; 3]','x ∈ [3 ; 12]','x ∈ [12 ; 15]','x ∈ [0 ; 15]'],
+        correct: 1,
+        explanation: 'B > 0 entre les racines 3 et 12 (car a = −1 < 0, parabole en cloche).',
+        tip: 'Tableau de signes : entre les racines, le signe du produit est opposé au signe de a.'
+      },
+      {
+        q: 'R(x) = 15x est la recette (fonction linéaire). Que représente sa courbe ?',
+        choices: ['Une parabole passant par (0;0)','Une droite passant par (0;0)','Une droite d\'équation y=15','Une courbe quelconque'],
+        correct: 1,
+        explanation: 'R(x) = 15x est une fonction linéaire (ax). Sa courbe est une droite passant par l\'origine.',
+        tip: 'Fonction linéaire f(x) = ax : droite passant par l\'origine de coefficient directeur a.'
+      },
+      {
+        q: 'Courbe C de f sur [−2;6] : f(0)=30, max en f(0)=30, min local f(4)=−10. Combien de solutions pour f(x) = 0 ?',
+        choices: ['1','2','3','0'],
+        correct: 2,
+        explanation: 'La courbe coupe l\'axe en 3 points distincts : entre −2 et 0, entre 3 et 4, et entre 4 et 5.',
+        tip: 'Nombre de solutions de f(x)=0 = nombre de fois que la courbe coupe l\'axe des abscisses.'
+      },
+      {
+        q: 'Pour f(x) = −0,005(x−2)(x−40)(x−50), quelles sont les racines dans [0;60] ?',
+        choices: ['2, 40, 50','0, 40, 50','2, 40, 60','−2, 40, 50'],
+        correct: 0,
+        explanation: 'Équation produit nul : x−2=0 ou x−40=0 ou x−50=0 → x=2, x=40, x=50.',
+        tip: 'Forme factorisée a(x−x₁)(x−x₂)(x−x₃) = 0 → x₁, x₂ ou x₃.'
+      },
+      {
+        q: 'Pour f(x)=−0,005(x−2)(x−40)(x−50), à x=8 km d\'altitude, quelle est la température ?',
+        choices: ['−40,32 °C','40,32 °C','−4,032 °C','4,032 °C'],
+        correct: 0,
+        explanation: 'f(8) = −0,005×(6)×(−32)×(−42) = −0,005×8064 = −40,32.',
+        tip: 'Remplacer x=8 et effectuer le calcul : attention aux signes.'
+      },
+      {
+        q: 'f(x) = −x³ − 2,5x² + 41,5x − 20 = −(x−5)(x−0,5)(x+8). Résoudre f(x) = 0.',
+        choices: ['x = 5 seulement','x = 0,5 ou x = 5','x = 5, x = 0,5, x = −8','x = −5, x = −0,5, x = 8'],
+        correct: 2,
+        explanation: 'Produit nul : −(x−5)(x−0,5)(x+8)=0 → x=5, x=0,5 ou x=−8.',
+        tip: 'Produit nul ⟺ au moins un facteur nul. Résoudre chaque facteur = 0.'
+      },
+      {
+        q: 'La dérivée f\'(x) = 0 aux points de tangente horizontale. Si les tangentes en A(0;30) et E(4;−10) sont horizontales, en quels x f\'(x)=0 ?',
+        choices: ['x = −2 et x = 6','x = 0 et x = 4','x = 30 et x = −10','x = 0 et x = 6'],
+        correct: 1,
+        explanation: 'Les tangentes parallèles à l\'axe des abscisses sont en x=0 et x=4, donc f\'(0)=0 et f\'(4)=0.',
+        tip: 'Tangente horizontale ⟺ f\'(a) = 0. Ce sont les extrema locaux.'
+      },
+      {
+        q: 'La courbe d\'une fonction passe par (0;8) et (2;0). Que vaut f(2) ?',
+        choices: ['8','2','0','4'],
+        correct: 2,
+        explanation: 'Si la courbe passe par (2;0), alors f(2) = 0.',
+        tip: 'Un point (a;b) est sur la courbe ⟺ f(a) = b. Lire la coordonnée y.'
+      }
+    ]
+  },
+  {
+    id: 'bac_general', name: 'Sujets Bac', icon: '🎓', color: '#e94560',
+    tip: 'Pour les QCM du bac : éliminez d\'abord les réponses aberrantes, vérifiez les ordres de grandeur, et testez votre réponse si possible.',
+    questions: [
+      {
+        q: '1030 + 10−30 est environ égal à :',
+        choices: ['100','0','10³⁰','2030'],
+        correct: 2,
+        explanation: '10³⁰ est colossalement plus grand que 10⁻³⁰ qui est quasi nul. La somme ≈ 10³⁰.',
+        tip: 'Comparer des puissances de 10 : celle de plus grand exposant domine.'
+      },
+      {
+        q: 'La droite y = −2x + 5 a un coefficient directeur négatif et une ordonnée à l\'origine positive. Laquelle de ces droites (D1 : a>0 b>0, D2 : a>0 b<0, D3 : a<0 b>0, D4 : a<0 b<0) correspond ?',
+        choices: ['D1','D2','D3','D4'],
+        correct: 2,
+        explanation: 'a = −2 < 0 et b = 5 > 0 → D3.',
+        tip: 'Équation y=ax+b : a = pente (coefficient directeur), b = ordonnée à l\'origine.'
+      },
+      {
+        q: '75 minutes = ? heure(s)',
+        choices: ['1,15 h','1,25 h','0,75 h','1,4 h'],
+        correct: 1,
+        explanation: '75 min = 60 min + 15 min = 1h et 15 min = 1h + 15/60 h = 1,25 h.',
+        tip: '1 heure = 60 minutes. Pour convertir des minutes en heures : diviser par 60.'
+      },
+      {
+        q: 'A = 2 / (1 − 2/3). Calculer A.',
+        choices: ['−1','2/3','6','9'],
+        correct: 2,
+        explanation: '1 − 2/3 = 1/3. A = 2 ÷ (1/3) = 2 × 3 = 6.',
+        tip: 'Diviser par une fraction = multiplier par son inverse. a ÷ (b/c) = a × c/b.'
+      },
+      {
+        q: 'La solution de 144/x = 9 est :',
+        choices: ['x = 144×9','x = 9/144','x = 144/9','x = −16'],
+        correct: 2,
+        explanation: '144 = 9x → x = 144/9 = 16.',
+        tip: 'Équation de la forme a/x = b → a = bx → x = a/b.'
+      },
+      {
+        q: 'Notes : 10(×1), 13(×1), 12(×1), x(×2). Pour une moyenne de 15, quelle valeur de x ?',
+        choices: ['x = 20','x = 18','x = 15','Impossible'],
+        correct: 0,
+        explanation: '(10+13+12+2x)/5 = 15 → 35+2x = 75 → 2x = 40 → x = 20.',
+        tip: 'Moyenne pondérée = (somme des valeurs × coefficients) / (somme des coefficients).'
+      },
+      {
+        q: 'L\'épaisseur d\'une feuille est 70 × 10⁻³ mm. 2 000 feuilles = ?',
+        choices: ['140 cm','14 mm','14 cm','72 cm'],
+        correct: 2,
+        explanation: '2000 × 70 × 10⁻³ = 140 000 × 10⁻³ mm = 140 mm = 14 cm.',
+        tip: 'Multiplier et convertir : 140 mm = 14 cm = 0,14 m.'
+      },
+      {
+        q: '10⁻⁵ / 10⁸ = ?',
+        choices: ['10³','10⁻³','10¹³','10⁻¹³'],
+        correct: 3,
+        explanation: '10⁻⁵ / 10⁸ = 10⁻⁵⁻⁸ = 10⁻¹³.',
+        tip: 'Règle des puissances : aⁿ / aᵖ = aⁿ⁻ᵖ.'
+      },
+      {
+        q: 'On additionne x, son triple et son carré. Résultat ?',
+        choices: ['(x+3x)²','x+(3x)²','1+3x²','4x+x²'],
+        correct: 3,
+        explanation: 'x + 3x + x² = 4x + x².',
+        tip: 'Traduire littéralement : "son triple" = 3x, "son carré" = x². Additionner.'
+      },
+      {
+        q: 'Suite géométrique : u₁₀₀=5, u₁₀₂=20, raison positive. Quelle est u₉₉ ?',
+        choices: ['2','2,5','4','10'],
+        correct: 1,
+        explanation: 'u₁₀₂ = u₁₀₀ × q² → 20 = 5q² → q=2. u₁₀₀ = u₉₉×2 → u₉₉ = 5/2 = 2,5.',
+        tip: 'uₙ₊ₖ = uₙ × qᵏ pour une suite géométrique.'
+      }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════
+let state = {
+  currentChapterId: null,
+  questions: [],
+  current: 0,
+  correct: 0,
+  wrong: 0,
+  answered: false,
+  // Persistent
+  totalDone: parseInt(localStorage.getItem('totalDone') || '0'),
+  totalCorrect: parseInt(localStorage.getItem('totalCorrect') || '0'),
+  streak: parseInt(localStorage.getItem('streak') || '0'),
+  progress: JSON.parse(localStorage.getItem('progress') || '{}')
+};
+
+function saveProgress() {
+  localStorage.setItem('totalDone', state.totalDone);
+  localStorage.setItem('totalCorrect', state.totalCorrect);
+  localStorage.setItem('streak', state.streak);
+  localStorage.setItem('progress', JSON.stringify(state.progress));
+}
+
+// ══════════════════════════════════════════════════════════
+//  INIT HOME
+// ══════════════════════════════════════════════════════════
+function initHome() {
+  // Stats
+  document.getElementById('totalQDone').textContent = state.totalDone;
+  const pct = state.totalDone > 0 ? Math.round(state.totalCorrect / state.totalDone * 100) : 0;
+  document.getElementById('globalPct').textContent = state.totalDone > 0 ? pct + '%' : '—';
+  document.getElementById('streakCount').textContent = state.streak + (state.streak > 0 ? '🔥' : '');
+
+  // Chapters
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const prog = state.progress[ch.id] || {done:0,correct:0};
+    const pctCh = prog.done > 0 ? Math.round(prog.correct/prog.done*100) : 0;
+    const btn = document.createElement('button');
+    btn.className = 'chapter-btn';
+    btn.style.setProperty('--color', ch.color);
+    btn.style.setProperty('--progress', prog.done > 0 ? pctCh/100 : 0);
+    btn.innerHTML = `
+      <span class="chapter-icon">${ch.icon}</span>
+      <span class="chapter-name">${ch.name}</span>
+      <span class="chapter-count">${ch.questions.length} questions</span>
+      ${prog.done > 0 ? `<span class="chapter-badge" style="background:${ch.color}">${pctCh}%</span>` : ''}
+    `;
+    btn.onclick = () => startChapter(ch.id);
+    grid.appendChild(btn);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+//  START QUIZ
+// ══════════════════════════════════════════════════════════
+function startChapter(chapterId) {
+  const ch = CHAPTERS.find(c => c.id === chapterId);
+  state.currentChapterId = chapterId;
+  // Shuffle questions
+  state.questions = [...ch.questions].sort(() => Math.random() - 0.5);
+  state.current = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.answered = false;
+  showScreen('quiz');
+  document.getElementById('quizChapterLabel').textContent = ch.icon + ' ' + ch.name;
+  showQuestion();
+}
+
+function startAll() {
+  state.currentChapterId = 'all';
+  let all = [];
+  CHAPTERS.forEach(ch => ch.questions.forEach(q => all.push({...q, _chapterId: ch.id})));
+  state.questions = all.sort(() => Math.random() - 0.5).slice(0, 15);
+  state.current = 0;
+  state.correct = 0;
+  state.wrong = 0;
+  state.answered = false;
+  showScreen('quiz');
+  document.getElementById('quizChapterLabel').textContent = '🎲 Révision Aléatoire';
+  showQuestion();
+}
+
+// ══════════════════════════════════════════════════════════
+//  SHOW QUESTION
+// ══════════════════════════════════════════════════════════
+function showQuestion() {
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+
+  // Progress
+  document.getElementById('progressFill').style.width = (state.current / total * 100) + '%';
+  document.getElementById('questionNum').textContent = `Question ${state.current + 1} / ${total}`;
+  document.getElementById('quizScoreLabel').textContent = `✓${state.correct} ✗${state.wrong}`;
+
+  // Question text
+  document.getElementById('questionText').textContent = q.q;
+  const ctx = document.getElementById('questionContext');
+  ctx.style.display = 'none';
+
+  // Choices
+  const container = document.getElementById('choicesContainer');
+  container.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${letters[i]}</span>${c}`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  // Reset feedback
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('tipBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  state.answered = false;
+}
+
+// ══════════════════════════════════════════════════════════
+//  SELECT ANSWER
+// ══════════════════════════════════════════════════════════
+function selectAnswer(index) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.current];
+  const btns = document.querySelectorAll('.choice-btn');
+  const correct = q.correct;
+
+  btns[correct].classList.add('correct');
+  btns.forEach(b => b.disabled = true);
+
+  const feedbackBox = document.getElementById('feedbackBox');
+  const feedbackHeader = document.getElementById('feedbackHeader');
+  const feedbackText = document.getElementById('feedbackText');
+  const tipBox = document.getElementById('tipBox');
+  const tipText = document.getElementById('tipText');
+
+  if (index === correct) {
+    state.correct++;
+    state.totalCorrect++;
+    state.totalDone++;
+    state.streak++;
+    feedbackBox.className = 'feedback-box correct';
+    feedbackHeader.textContent = '✅ Correct !';
+    feedbackText.textContent = q.explanation;
+  } else {
+    btns[index].classList.add('wrong');
+    state.wrong++;
+    state.totalDone++;
+    state.streak = 0;
+    btns[correct].classList.remove('correct');
+    btns[correct].classList.add('reveal-correct');
+    btns[correct].classList.add('correct');
+    feedbackBox.className = 'feedback-box wrong';
+    feedbackHeader.textContent = '❌ Pas tout à fait…';
+    feedbackText.textContent = q.explanation;
+    btns[index].classList.add('shake');
+  }
+
+  // Update chapter progress
+  const chId = q._chapterId || state.currentChapterId;
+  if (!state.progress[chId]) state.progress[chId] = {done:0,correct:0};
+  state.progress[chId].done++;
+  if (index === correct) state.progress[chId].correct++;
+
+  feedbackBox.style.display = 'block';
+
+  // Show tip
+  if (q.tip) {
+    tipText.textContent = q.tip;
+    tipBox.style.display = 'block';
+  }
+
+  saveProgress();
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+// ══════════════════════════════════════════════════════════
+//  NEXT QUESTION
+// ══════════════════════════════════════════════════════════
+function nextQuestion() {
+  state.current++;
+  if (state.current >= state.questions.length) {
+    showResults();
+  } else {
+    showQuestion();
+    // Scroll to top
+    document.querySelector('.quiz-body').scrollTop = 0;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════════════════
+function showResults() {
+  const total = state.questions.length;
+  const pct = Math.round(state.correct / total * 100);
+
+  let emoji, title, msg;
+  if (pct >= 80) { emoji='🏆'; title='Excellent !'; msg='Tu maîtrises très bien ce chapitre. Continue comme ça au bac !'; }
+  else if (pct >= 60) { emoji='👍'; title='Bien joué !'; msg='Tu es sur la bonne voie. Encore quelques révisions et tu seras prêt(e) !'; }
+  else if (pct >= 40) { emoji='💪'; title='Peut mieux faire'; msg='Il faut retravailler ce chapitre. Relis ton cours et recommence !'; }
+  else { emoji='📚'; title='À revoir !'; msg='Ce chapitre nécessite plus de travail. Commence par relire le cours.'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultScoreBig').textContent = pct + '%';
+  document.getElementById('resultMessage').textContent = msg;
+  document.getElementById('bdCorrect').textContent = state.correct;
+  document.getElementById('bdWrong').textContent = state.wrong;
+  document.getElementById('bdTotal').textContent = total;
+
+  const chId = state.currentChapterId;
+  const ch = CHAPTERS.find(c => c.id === chId);
+  document.getElementById('bdChapter').textContent = ch ? ch.name : 'Aléatoire';
+
+  // Tip
+  const tips = [
+    'Relisez vos formules juste avant de dormir — le cerveau les consolide pendant la nuit !',
+    'Faites des fiches de synthèse en couleur pour chaque chapitre.',
+    'Refaites les exercices que vous avez ratés jusqu\'à les maîtriser.',
+    'Pour les calculs, posez-les sur papier plutôt que de les faire de tête.',
+    'Aux épreuves E3C : lisez toutes les questions avant de commencer.',
+    ch ? ch.tip : 'Variez les types d\'exercices pour consolider vos connaissances.'
+  ];
+  document.getElementById('resultTipText').textContent = tips[Math.floor(Math.random() * tips.length)];
+
+  showScreen('results');
+}
+
+function retryChapter() {
+  if (state.currentChapterId === 'all') {
+    startAll();
+  } else {
+    startChapter(state.currentChapterId);
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => { s.style.display = 'none'; s.classList.remove('active'); });
+  const s = document.getElementById(id);
+  s.style.display = 'flex';
+  s.classList.add('active');
+}
+
+function goHome() {
+  initHome();
+  showScreen('home');
+}
+
+// ══════════════════════════════════════════════════════════
+//  LAUNCH
+// ══════════════════════════════════════════════════════════
+initHome();
+</script>
+</body>
+</html>
